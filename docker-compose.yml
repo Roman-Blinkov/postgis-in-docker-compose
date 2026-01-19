@@ -1,7 +1,7 @@
 version: "3.8"
 services:
   db:
-    image: postgis/postgis:15-3.3
+    image: postgis/postgis:16-3.4
     container_name: postgis
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-myuser}
@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
 
   adminer:
-    image: adminer
+    image: adminer:latest
     container_name: adminer
     ports:
       - "${ADMINER_PORT:-18088}:8080"
@@ -24,7 +24,7 @@ services:
 
   pgadmin:
     container_name: pgadmin
-    image: dpage/pgadmin4
+    image: dpage/pgadmin4:latest
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-example@example.com}
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
